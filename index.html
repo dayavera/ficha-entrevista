@@ -353,7 +353,7 @@ const fichaTexto=o=>"FICHA DE ENTREVISTA A PROFESIONALES\n\n"+asText(o);
 const descargar=(blob,nombre)=>{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 const abrirCorreo=(subj,body)=>{const a=document.createElement("a");a.href=`mailto:${destino()}subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 const porCorreo=async o=>{
- const archivo=`Ficha de entrevista - ${o.nombre.replace(/[^\p{L}\p{N} ._-]/gu,"").trim()||"experto"}.docx`;
+ const archivo=`Ficha de entrevista a profesionales - ${o.nombre.replace(/[^\p{L}\p{N} ._-]/gu,"").trim()||"experto"}.docx`;
  say("Preparando su ficha en Word…");
  let ok=false;
  try{

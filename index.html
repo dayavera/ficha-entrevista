@@ -237,6 +237,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="pres-nav"><button type="button" id="pres-prev">Anterior</button><span class="pres-count" id="pres-count">1 / 4</span><button type="button" id="pres-next">Siguiente</button></div>
 </div>
+<script src="word.js"></script>
 <script>
 {
 /* ===== CONFIGURACIÓN: cambie solo estas dos líneas ===== */
@@ -316,6 +317,7 @@ const filtrar=()=>{const e=sel();let k=0;
  document.getElementById("noesp").hidden=e.length>0};
 const count=()=>{const m=f.elements.modalidad.value;if(m==="Presencial"||m==="Virtual"){prog.textContent=`Entrevista ${m.toLowerCase()}: solo se envían sus datos`;return}if(!m){prog.textContent="Elija cómo prefiere participar";return}const idx=QS.map((_,i)=>i).filter(vis);if(!idx.length){prog.textContent="Marque al menos un área de especialidad";return}const c=idx.filter(i=>f.elements["p"+(i+1)].value.trim()).length;prog.textContent=`${c} de ${idx.length} preguntas respondidas`};
 let contacto=CORREOS.map(x=>String(x).trim()).filter(x=>x&&!/ejemplo\.com$/.test(x));
+const em=x=>encodeURIComponent(x).replace(/%40/g,"@");const destino=()=>em(contacto[0])+"?"+(contacto[1]?"cc="+em(contacto.slice(1).join(","))+"&":"");
 const mailA=document.getElementById("mail"),mailD=document.getElementById("maildest");
 const updMail=()=>{
  if(!contacto.length){mailA.setAttribute("aria-disabled","true");mailA.href="#";mailD.textContent="El equipo aún no ha configurado el correo de contacto.";return}
@@ -323,8 +325,8 @@ const updMail=()=>{
  const subj=`Entrevista ${tipo} – Refugio multiespecie Bucay`;
  const body=`Estimado equipo:\n\nLes escribo para coordinar la entrevista ${tipo} del proyecto «Refugio multiespecie» en La Esperanza, Bucay.\n\nNombre: ${o.nombre||""}\nProfesión / cargo: ${o.cargo||""}\nInstitución: ${o.institucion||""}\nFecha y hora propuestas: ${cuando||"(por acordar)"}\n${pres?`Lugar propuesto: ${o.rlugar||"(por acordar)"}\n`:""}Correo de contacto: ${o.correo||""}\n\nSaludos cordiales.`;
  mailA.removeAttribute("aria-disabled");
- mailA.href=`mailto:${contacto.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
- mailD.textContent=`Se abrirá su programa de correo con un mensaje a ${contacto.join(" y ")}. Si no se abre, escriba a ${contacto.length>1?"esas direcciones":"esa dirección"} indicando ${o.modalidad==="Presencial"?"la fecha, hora y lugar":"la fecha y hora"} propuestos.`;
+ mailA.href=`mailto:${destino()}subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+ mailD.textContent=`Se abrirá su programa de correo con un mensaje a ${contacto[0]}${contacto[1]?" (con copia a "+contacto.slice(1).join(", ")+")":""}. Si no se abre, escriba a ${contacto.length>1?"esas direcciones":"esa dirección"} indicando ${o.modalidad==="Presencial"?"la fecha, hora y lugar":"la fecha y hora"} propuestos.`;
 };
 const mode=()=>{const m=f.elements.modalidad.value;
  const ent=m==="Virtual"||m==="Presencial";
@@ -348,14 +350,31 @@ f.addEventListener("change",mode);
 document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("FICHA DE ENTREVISTA A PROFESIONALES\n\n"+asText(read()));say("Respuestas copiadas. Puede pegarlas en un correo.","ok")}catch(e){say("No se pudo copiar automáticamente en este navegador.","err")}});
 
 const fichaTexto=o=>"FICHA DE ENTREVISTA A PROFESIONALES\n\n"+asText(o);
+const descargar=(blob,nombre)=>{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+const abrirCorreo=(subj,body)=>{const a=document.createElement("a");a.href=`mailto:${destino()}subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 const porCorreo=async o=>{
- const txt=fichaTexto(o);let copied=false;
- try{await navigator.clipboard.writeText(txt);copied=true}catch(e){}
- if(!contacto.length){say(copied?"Sus respuestas se copiaron. Péguelas en un correo dirigido a quien le compartió la ficha.":"Use «Copiar respuestas» y envíelas por correo a quien le compartió la ficha.","ok");return}
+ const archivo=`Ficha de entrevista - ${o.nombre.replace(/[^\p{L}\p{N} ._-]/gu,"").trim()||"experto"}.docx`;
+ say("Preparando su ficha en Word…");
+ let ok=false;
+ try{
+  const info={proyecto:document.querySelector(".proj").textContent.trim(),
+   og:(document.querySelector(".intro p").textContent||"").replace(/^Objetivo general:\s*/,"").trim(),
+   oe:[...document.querySelectorAll(".oe li")].map(li=>li.textContent.trim()),
+   bloques:BLOQUES,areas:o.especialidades.map(a=>AREAS[a]).join(", "),
+   aplica:QS.map((_,i)=>o.modalidad==="Cuestionario"&&vis(i))};
+  const blob=await window.crearWord(o,info);descargar(blob,archivo);ok=true;
+ }catch(e){}
+ if(!contacto.length){say(ok?`Se descargó su ficha en Word («${archivo}»). Envíela por correo a quien le compartió la ficha.`:"No se pudo crear el Word. Use «Copiar respuestas» y envíelas por correo.",ok?"ok":"err");return}
  const subj=`Ficha de entrevista – ${o.nombre}`;
- let body=txt;if(body.length>1600)body=body.slice(0,1500)+"\n\n[…] Las respuestas completas se copiaron al portapapeles: péguelas aquí debajo.";
- const a=document.createElement("a");a.href=`mailto:${contacto.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
- say(`Se abrió su correo con la ficha para ${contacto.join(" y ")}. Pulse «Enviar» en su correo para completar el envío.${copied&&txt.length>1600?" Si el texto aparece cortado, pegue las respuestas copiadas.":""}`,"ok");
+ if(ok){
+  abrirCorreo(subj,`Estimadas Dayana y Gabriela:\n\nAdjunto mi ficha de entrevista a profesionales para el proyecto «Refugio multiespecie» en La Esperanza, Bucay.\n\nNombre: ${o.nombre}\nProfesión / cargo: ${o.cargo}\nModalidad: ${o.modalidad}\n\n[Adjunte aquí el archivo «${archivo}» que se descargó en su equipo]\n\nSaludos cordiales.`);
+  say(`Se descargó su ficha en Word («${archivo}») y se abrió su correo para ${contacto[0]}${contacto[1]?", con copia a "+contacto.slice(1).join(", "):""}. Adjunte el archivo descargado y pulse «Enviar».`,"ok");
+ }else{
+  const txt=fichaTexto(o);let body=txt;try{await navigator.clipboard.writeText(txt)}catch(e){}
+  if(body.length>1600)body=body.slice(0,1500)+"\n\n[…] Las respuestas completas se copiaron al portapapeles: péguelas aquí debajo.";
+  abrirCorreo(subj,body);
+  say("No se pudo crear el Word en este navegador, así que se abrió su correo con las respuestas en texto. Pulse «Enviar» para completar.","ok");
+ }
 };
 f.addEventListener("submit",async e=>{
  e.preventDefault();const o=read();
@@ -370,7 +389,7 @@ f.addEventListener("submit",async e=>{
  const ok=o.modalidad==="Presencial"?"¡Gracias! Sus datos fueron enviados. No olvide coordinar la fecha, hora y lugar con el botón de correo.":o.modalidad==="Virtual"?"¡Gracias! Sus datos fueron enviados. No olvide coordinar la fecha y hora con el botón de correo.":"¡Gracias! Su ficha fue enviada correctamente.";
  if(!SCRIPT_URL){await porCorreo(o);return}
  const b=document.getElementById("send");b.disabled=true;say("Enviando…");
- const fila={enviado:new Date().toString(),...o,especialidades:o.especialidades.map(a=>AREAS[a]).join(", "),preguntas:QS};
+ const fila={enviado:new Date().toLocaleString("es-EC"),...o,especialidades:o.especialidades.map(a=>AREAS[a]).join(", "),aplica:QS.map((_,i)=>o.modalidad==="Cuestionario"&&vis(i)),preguntas:QS};
  try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(fila)});say(ok,"ok");try{localStorage.removeItem(KEY)}catch(e){}}
  catch(err){say("No se pudo enviar por internet. Le abrimos el correo como alternativa.","err");await porCorreo(o)}
  finally{b.disabled=false}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de entrevista a profesionales</title>
+<meta name="claude:search" content="Formulario web de entrevista a profesionales para un proyecto de arquitectura de la Facultad de Arquitectura y Urbanismo de la Universidad de Guayaquil. Los especialistas llenan sus datos, eligen cuestionario, entrevista virtual o presencial; en la opción de cuestionario marcan sus áreas de especialidad y responden las preguntas de sus áreas, organizadas en tres bloques, y coordinan fecha y hora por correo. La autora ve todas las respuestas recibidas en una tabla. Parecido a un cuestionario o encuesta de expertos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: académica, serena, cuidada.
+   IDEA: una ficha impresa de facultad, pasada a una sola columna tranquila.
+   PICTURE: el propio formulario; cabecera con un perfil de bosque y aves.
+   COLOUR and TYPE: verde bosque profundo, papel blanco, acento ocre; Fraunces + Public Sans.
+   LAYOUT: una columna de 760px, bloques numerados por pregunta, barra de envío fija abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#101714);--card:light-dark(#fff,#18221e);--ink:light-dark(#17221d,#e6ece8);--mute:light-dark(#5a6a62,#9fb0a7);--line:light-dark(#d9ddd5,#2c3a34);--forest:#1f4a37;--accent:light-dark(#a0621a,#e0a454);--ok:light-dark(#1f6b45,#7fd1a2);--err:light-dark(#a3261c,#f08b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--forest);color:#eef3ee;position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-top:36px;padding-bottom:110px}
+.inst{font-size:14px;opacity:.85;margin:0 0 14px}
+.hero h1{font-size:clamp(30px,5vw,46px)}
+.proj{margin:14px 0 0;font-size:17px;max-width:62ch;opacity:.95}
+.hero svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="inst">Universidad de Guayaquil · Facultad de Arquitectura y Urbanismo</p>
+    <h1>FICHA DE ENTREVISTA A PROFESIONALES</h1>
+    <p class="proj">Refugio multiespecie: aves y pequeños mamíferos silvestres, para la conservación y regeneración de hábitats mediante conectividad ecológica y sistemas constructivos sostenibles en La Esperanza, Bucay.</p>
+  </div>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q150 30 300 62 T600 55 T900 64 T1200 48 V110 H0Z" fill="#2c6249"/>
+    <path d="M0 88 Q200 58 420 84 T820 80 T1200 76 V110 H0Z" fill="#3b7a5a"/>
+    <path d="M0 110 V100 Q300 88 600 98 T1200 96 V110Z" fill="var(--bg)"/>
+    <g fill="none" stroke="#eef3ee" stroke-width="2.2" stroke-linecap="round" opacity=".8">
+      <path d="M880 22 q8 -7 15 0 q7 -7 15 0"/><path d="M940 38 q6 -5 11 0 q5 -5 11 0"/><path d="M1010 18 q7 -6 13 0 q6 -6 13 0"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.intro{padding:26px 0 6px}
+.intro p{margin:0 0 10px;color:var(--mute);max-width:66ch}
+.intro b{color:var(--ink)}
+.oe{margin:0 0 14px;padding-left:1.3em;color:var(--mute);max-width:66ch}.oe li{margin-bottom:6px}
+.notice{border-left:3px solid var(--accent);padding:10px 14px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px;color:var(--ink)}
+</style>
+<section class="wrap intro">
+  <p><b>Objetivo general:</b> Recopilar criterios técnicos y recomendaciones de profesionales en arquitectura, sostenibilidad y construcción para establecer estrategias de diseño multiespecie, biofílicas y sistemas constructivos sostenibles, adaptados al clima cálido húmedo y al entorno rural de La Esperanza, Bucay, que orienten el diseño de un refugio de bajo impacto ambiental y favorezcan la coexistencia entre las personas, su fauna y flora.</p>
+  <p><b>Objetivos específicos:</b></p>
+  <ol class="oe"><li>Conocer estrategias de diseño multiespecie y biofílico que mantengan la conectividad ecológica del sitio, organicen las zonas de uso humano y de conservación, y valoren la influencia de una infraestructura transitoria o modular en el equilibrio del ecosistema (Bloques A y B).</li><li>Identificar los criterios técnicos y ambientales, los indicadores de ciclo de vida y los sistemas de ensamblaje y desensamblaje para seleccionar materiales y sistemas constructivos sostenibles apropiados al clima y al contexto rural del sitio (Bloque C).</li><li>Reconocer los principales riesgos técnicos y ambientales, así como los referentes y recomendaciones que fundamenten la propuesta y aseguren su aporte a la conservación de la biodiversidad (Bloque D).</li></ol>
+  <p><b>Dirigida a:</b> arquitectos y especialistas en arquitectura, sostenibilidad y construcción.</p>
+  <p class="notice" id="status">Llene sus datos, elija cómo prefiere participar y pulse <b>Enviar ficha</b> al final. Su borrador se guarda en este navegador mientras lo completa.</p>
+</section>
+
+<style>
+fieldset{border:0;margin:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin:18px 0}
+.card h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.radios{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;min-height:44px}
+.radios label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0;min-height:44px;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--forest)}
+.mod label{border:1px solid var(--line);border-radius:999px;padding:0 18px 0 14px;background:var(--bg)}
+.mod label:has(input:checked){border-color:var(--forest);background:color-mix(in srgb,var(--forest) 12%,var(--bg))}
+.mailbox{margin-top:18px}
+.mailbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.mailbtn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.mailbtn:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+</style>
+<style>
+.tesis{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--forest);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin:18px 0 0}
+.tesis h2{font-size:24px;margin-bottom:8px}
+.tesis .aut{margin:0 0 16px;font-size:15px;color:var(--mute)}
+.tesis .aut b{color:var(--ink)}
+.tesis dl{margin:0;display:grid;gap:12px}
+.tesis dt{font-weight:600;color:var(--forest)}
+:root[data-theme=dark] .tesis dt{color:#8fd0ae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tesis dt{color:#8fd0ae}}
+.tesis dd{margin:2px 0 0;max-width:68ch}
+</style>
+<section class="wrap" aria-labelledby="tesis-t">
+  <div class="tesis">
+    <h2 id="tesis-t">Sobre la propuesta de tesis</h2>
+    <p class="aut"><b>Autoras:</b> Dayana Katherine Vera Naranjo y Gabriela Nathaly Guamán Orrala<br><b>Tutor:</b> Arq. César Andrés Aguirre Cornejo<br>Facultad de Arquitectura y Urbanismo, Universidad de Guayaquil · Ciclo II, 2026-2027</p>
+    <p class="sub">Le recomendamos revisar la presentación antes de responder, para que sus criterios se ajusten a la propuesta.</p>
+    <p style="margin:0"><button type="button" class="primary" id="pres-open">Ver presentación de la propuesta</button></p>
+  </div>
+</section>
+
+<form class="wrap" id="f" novalidate>
+  <fieldset class="card">
+    <h2>Datos del entrevistado</h2>
+    <p class="sub">Los campos con * son necesarios para enviar.</p>
+    <div class="grid">
+      <div><label for="nombre">Nombre *</label><input type="text" id="nombre" name="nombre" autocomplete="name"></div>
+      <div><label for="cargo">Profesión / cargo *</label><input type="text" id="cargo" name="cargo"></div>
+      <div><label for="institucion">Institución</label><input type="text" id="institucion" name="institucion" autocomplete="organization"></div>
+      <div><label for="experiencia">Años de experiencia</label><input type="number" id="experiencia" name="experiencia" min="0" max="70" inputmode="numeric"></div>
+      <div><label for="fecha">Fecha</label><input type="date" id="fecha" name="fecha"></div>
+      <div><span style="display:block;font-weight:600;font-size:15px;margin-bottom:5px">Correo de contacto</span><input type="text" id="correo" name="correo" autocomplete="email" inputmode="email" aria-label="Correo de contacto"></div>
+    </div>
+  </fieldset>
+  <fieldset class="card">
+    <h2>¿Cómo prefiere participar? *</h2>
+    <p class="sub">Elija cómo prefiere participar. Si elige cuestionario, responde las preguntas aquí. Si elige una entrevista, las preguntas se hacen durante la reunión.</p>
+    <div class="radios mod"><label><input type="radio" name="modalidad" value="Cuestionario">Cuestionario</label><label><input type="radio" name="modalidad" value="Virtual">Entrevista virtual</label><label><input type="radio" name="modalidad" value="Presencial">Entrevista presencial</label></div>
+  </fieldset>
+  <fieldset class="card" id="espcard" hidden>
+    <h2>Área de especialidad *</h2>
+    <p class="sub">Marque una o varias áreas en las que tiene experiencia. Verá las preguntas relacionadas con sus áreas; si marca las tres, verá todas.</p>
+    <div class="radios mod esp"><label><input type="checkbox" name="esp" value="D">Diseño arquitectónico multiespecie</label><label><input type="checkbox" name="esp" value="S">Diseño sostenible</label><label><input type="checkbox" name="esp" value="C">Sistemas constructivos</label></div>
+  </fieldset>
+  <fieldset class="card" id="solo" hidden>
+    <h2>Cuestionario</h2>
+    <p class="sub" style="margin:0">Responda las preguntas de abajo por escrito y pulse «Enviar ficha». No hace falta agendar ninguna reunión.</p>
+  </fieldset>
+  <fieldset class="card" id="agenda" hidden>
+    <h2 id="agtitle">Entrevista</h2>
+    <p class="sub" id="agtext"></p>
+    <div class="grid">
+      <div><label for="rfecha">Fecha propuesta</label><input type="date" id="rfecha" name="rfecha"></div>
+      <div><label for="rhora">Hora propuesta (Ecuador)</label><input type="time" id="rhora" name="rhora" style="width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px"></div>
+      <div id="lugarbox" style="grid-column:1/-1"><label for="rlugar">Lugar propuesto</label><input type="text" id="rlugar" name="rlugar" placeholder="Ej.: oficina, facultad, cafetería…"></div>
+    </div>
+    <div class="mailbox">
+      <a class="mailbtn" id="mail" href="#" target="_blank" rel="noopener">Coordinar por correo</a>
+      <p class="sub" id="maildest" style="margin:8px 0 0"></p>
+    </div>
+  </fieldset>
+  <p class="notice" id="noesp" hidden style="margin:18px 0 0">Marque al menos un área de especialidad para ver las preguntas.</p>
+  <div id="bloques" hidden></div>
+  <fieldset class="card">
+    <h2>Autorización</h2>
+    <p class="sub">¿Autoriza el uso de la información con fines académicos? *</p>
+    <div class="radios"><label><input type="radio" name="autoriza" value="Sí">Sí, autorizo</label><label><input type="radio" name="autoriza" value="No">No autorizo</label></div>
+  </fieldset>
+</form>
+
+<style>
+.q{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.q label{display:flex;gap:12px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:14px}
+.bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);margin-top:24px}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.prog{font-size:14px;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--forest);cursor:pointer}
+.primary{background:var(--forest);color:#fff}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.msg{font-size:15px;margin:0;width:100%}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+</style>
+<div class="bar"><div class="wrap">
+  <span class="prog" id="prog">0 de 24 preguntas respondidas</span>
+  <div class="btns"><button type="button" class="ghost" id="copy">Copiar respuestas</button><button type="submit" form="f" class="primary" id="send">Enviar ficha</button></div>
+  <p class="msg" id="msg" role="status"></p>
+</div></div>
+
+
+
+<style>
+.pres{position:fixed;inset:0;z-index:50;background:rgba(10,16,13,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,3vw,32px);gap:12px}
+.pres[hidden]{display:none}
+.pres-top{width:min(1200px,100%,calc((100vh - 150px) * 16 / 9));display:flex;justify-content:space-between;align-items:center;color:#eef3ee;gap:12px}
+.pres-top b{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+.pres-close{background:transparent;color:#eef3ee;border-color:rgba(238,243,238,.5)}
+.pres-track{width:min(1200px,100%,calc((100vh - 150px) * 16 / 9));display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;background:#fff;scrollbar-width:none}
+.pres-track::-webkit-scrollbar{display:none}
+.pres-track figure{flex:0 0 100%;margin:0;scroll-snap-align:start;min-width:0}
+.pres-track img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.pres-nav{display:flex;gap:12px;align-items:center;color:#eef3ee}
+.pres-nav button{background:#eef3ee;color:#17221d;border-color:#eef3ee}
+.pres-nav button:disabled{opacity:.4;cursor:default}
+.pres-count{min-width:5ch;text-align:center;font-size:15px}
+</style>
+<div class="pres" id="pres" hidden role="dialog" aria-modal="true" aria-label="Presentación de la propuesta de tesis">
+  <div class="pres-top"><b>Presentación de la propuesta</b><button type="button" class="pres-close" id="pres-close">Cerrar</button></div>
+  <div class="pres-track" id="pres-track" tabindex="0">
+    <figure><img data-src="slide-1.jpg" alt="Portada: título del tema de tesis sobre un paisaje de bosque nublado, con autoras y tutor"></figure>
+    <figure><img data-src="slide-2.jpg" alt="Problemática: árbol de causas, problema central y efectos en La Esperanza, Bucay"></figure>
+    <figure><img data-src="slide-3.jpg" alt="Ubicación: Ecuador, Guayas y Bucay, mapa de La Esperanza, comunidad Shuar, bosque húmedo y flora y fauna"></figure>
+    <figure><img data-src="slide-4.jpg" alt="Objetivo general y objetivos específicos, con un dibujo de fachada con nidos para aves"></figure>
+  </div>
+  <div class="pres-nav"><button type="button" id="pres-prev">Anterior</button><span class="pres-count" id="pres-count">1 / 4</span><button type="button" id="pres-next">Siguiente</button></div>
+</div>
+<script>
+{
+/* ===== CONFIGURACIÓN: cambie solo estas dos líneas ===== */
+const CORREOS=["correo1@ejemplo.com","correo2@ejemplo.com"]; // correos de las dos autoras
+const SCRIPT_URL=""; // URL de la aplicación web de Google Apps Script (déjelo vacío para enviar por correo)
+/* ======================================================== */
+const BLOQUES=[
+ {
+  "t": "Bloque A. Diseño arquitectónico multiespecie",
+  "a": "D",
+  "q": [
+   "¿Considera que este tipo de arquitectura beneficia la coexistencia entre especies? ¿Por qué?",
+   "¿Qué criterios de forma, escala y emplazamiento debe seguir el refugio para no interrumpir las rutas de desplazamiento y de vuelo de la fauna, y favorecer la regeneración de la flora en las áreas fragmentadas del sitio?",
+   "¿Qué elementos arquitectónicos, como nidos integrados en fachadas y cubiertas, recomienda incorporar para que la edificación sirva también de hábitat para aves y pequeños mamíferos? Si tiene otras ideas o propuestas de mejora, puede indicarlas también.",
+   "¿Cómo deberían diseñarse la iluminación, el control del ruido y las superficies acristaladas para evitar efectos negativos en la fauna, como la contaminación lumínica o las colisiones de aves?",
+   "¿Cómo deberían organizarse las zonas de permanencia humana y las de conservación de especies para evitar conflictos?",
+   "¿Cómo puede el diseño permitir que las personas observen la fauna sin generar estrés ni perturbación en las especies?"
+  ]
+ },
+ {
+  "t": "Bloque B. Diseño sostenible, biofilia y conectividad",
+  "a": "S",
+  "q": [
+   "¿Cómo puede el diseño mantener la conectividad ecológica del sitio, su fauna y su flora sin alterar los hábitats?",
+   "¿Qué estrategias biofílicas considera más adecuadas para el bienestar humano que permitan la coexistencia de diferentes especies sin alterar sus hábitats?",
+   "¿Cómo se pueden integrar cubiertas y muros vegetales con especies nativas para que la edificación aporte alimento y refugio a la fauna del sitio?",
+   "¿De qué manera la temporalidad de una infraestructura arquitectónica influye en la conservación y el equilibrio de los ecosistemas?",
+   "¿De qué manera la construcción reversible puede reducir la alteración del suelo, la vegetación y la fauna durante el montaje, el uso y el retiro de la infraestructura?",
+   "¿Qué indicadores recomienda utilizar para evaluar el impacto ambiental de los materiales durante su ciclo de vida?"
+  ]
+ },
+ {
+  "t": "Bloque C. Sistemas constructivos",
+  "a": "C",
+  "q": [
+   "¿Qué factores deberían evaluarse para determinar si un material sostenible es apropiado para las condiciones climáticas del sitio?",
+   "¿Qué sistema constructivo sostenible considera adecuado para un clima cálido húmedo?",
+   "¿Qué criterios técnicos y ambientales deberían utilizarse para seleccionar sistemas constructivos sostenibles en un entorno rural como Bucay?",
+   "¿Cuáles son los principales problemas que se deben afrontar al integrar una infraestructura transitoria de bajo impacto ambiental en un entorno rural en Bucay?",
+   "¿Considera que la construcción reversible es una estrategia adecuada para un refugio de bajo impacto en un entorno rural como Bucay? ¿Por qué?",
+   "¿Qué sistemas constructivos de ensamblaje y desensamblaje (modulares o desmontables) considera más adecuados para un refugio en un entorno rural de clima cálido húmedo?",
+   "¿Qué materiales locales o de la región considera más aptos para un sistema constructivo reversible, en términos de durabilidad, peso y facilidad de montaje y desmontaje?",
+   "¿Qué tipos de uniones mecánicas (pernos, tornillos, ensambles de encaje, abrazaderas, etc.) recomienda para que las piezas se separen sin dañarse y puedan reutilizarse, y cómo se comportan en un clima cálido húmedo?"
+  ]
+ },
+ {
+  "t": "Bloque D. Preguntas de cierre",
+  "a": "DSC",
+  "q": [
+   "Desde su experiencia profesional, ¿cuáles serían los principales riesgos técnicos o ambientales que deberían evitarse al diseñar este refugio?",
+   "¿Qué referentes arquitectónicos, investigaciones científicas o proyectos construidos recomienda estudiar para fundamentar la propuesta?",
+   "¿Qué recomendaciones considera esenciales para garantizar que el proyecto contribuya a la conservación de la biodiversidad y no genere nuevas alteraciones en el ecosistema?",
+  "¿Desea agregar alguna idea, sugerencia o mejora adicional para el proyecto?"
+  ]
+ }
+];
+const QS=BLOQUES.flatMap(b=>b.q);
+const AREAS={D:"Diseño arquitectónico multiespecie",C:"Sistemas constructivos",S:"Diseño sostenible"};
+const TAGS=BLOQUES.flatMap(b=>b.q.map(()=>b.a));
+const DATOS=[["nombre","Nombre"],["cargo","Profesión / cargo"],["institucion","Institución"],["experiencia","Años de experiencia"],["fecha","Fecha"],["correo","Correo de contacto"],["modalidad","Modalidad"],["rfecha","Fecha propuesta"],["rhora","Hora propuesta"],["rlugar","Lugar propuesto (presencial)"]];
+let n=0;
+document.getElementById("bloques").innerHTML=BLOQUES.map(b=>`<fieldset class="card"><h2>${b.t}</h2>${b.q.map(q=>{n++;return `<div class="q" data-a="${TAGS[n-1]}"><label for="p${n}"><span class="n">${n}</span><span>${q}</span></label><textarea id="p${n}" name="p${n}" placeholder="Escriba su respuesta…"></textarea></div>`}).join("")}</fieldset>`).join("");
+
+const f=document.getElementById("f"),msg=document.getElementById("msg"),prog=document.getElementById("prog");
+const pad=x=>String(x).padStart(2,"0");
+const d=new Date();document.getElementById("fecha").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const KEY="ficha-borrador";
+const read=()=>{const o={};for(const [k] of DATOS)o[k]=(f.elements[k].value||"").trim();o.autoriza=f.elements.autoriza.value||"";o.especialidades=[...f.querySelectorAll("input[name=esp]:checked")].map(x=>x.value);o.respuestas=QS.map((_,i)=>f.elements["p"+(i+1)].value.trim());return o};
+const fill=o=>{if(!o)return;for(const [k] of DATOS){if(o[k]==null)continue;if(k==="modalidad"){for(const r of f.elements.modalidad)r.checked=r.value===o[k]}else f.elements[k].value=o[k]}
+ if(o.autoriza)for(const r of f.elements.autoriza)r.checked=r.value===o.autoriza;if(Array.isArray(o.especialidades))for(const c of f.querySelectorAll("input[name=esp]"))c.checked=o.especialidades.includes(c.value);(o.respuestas||[]).forEach((v,i)=>{const t=f.elements["p"+(i+1)];if(t)t.value=v||""});count()};
+const sel=()=>[...f.querySelectorAll("input[name=esp]:checked")].map(x=>x.value);
+const vis=i=>{const e=sel();return e.some(a=>TAGS[i].includes(a))};
+const filtrar=()=>{const e=sel();let k=0;
+ for(const fs of document.querySelectorAll("#bloques fieldset")){let any=false;
+  for(const d of fs.querySelectorAll(".q")){const on=e.some(a=>d.dataset.a.includes(a));d.hidden=!on;if(on){any=true;d.querySelector(".n").textContent=++k}}
+  fs.hidden=!any}
+ document.getElementById("noesp").hidden=e.length>0};
+const count=()=>{const m=f.elements.modalidad.value;if(m==="Presencial"||m==="Virtual"){prog.textContent=`Entrevista ${m.toLowerCase()}: solo se envían sus datos`;return}if(!m){prog.textContent="Elija cómo prefiere participar";return}const idx=QS.map((_,i)=>i).filter(vis);if(!idx.length){prog.textContent="Marque al menos un área de especialidad";return}const c=idx.filter(i=>f.elements["p"+(i+1)].value.trim()).length;prog.textContent=`${c} de ${idx.length} preguntas respondidas`};
+let contacto=CORREOS.map(x=>String(x).trim()).filter(x=>x&&!/ejemplo\.com$/.test(x));
+const mailA=document.getElementById("mail"),mailD=document.getElementById("maildest");
+const updMail=()=>{
+ if(!contacto.length){mailA.setAttribute("aria-disabled","true");mailA.href="#";mailD.textContent="El equipo aún no ha configurado el correo de contacto.";return}
+ const o=read(),cuando=[o.rfecha,o.rhora].filter(Boolean).join(" a las "),pres=o.modalidad==="Presencial",tipo=pres?"presencial":"virtual";
+ const subj=`Entrevista ${tipo} – Refugio multiespecie Bucay`;
+ const body=`Estimado equipo:\n\nLes escribo para coordinar la entrevista ${tipo} del proyecto «Refugio multiespecie» en La Esperanza, Bucay.\n\nNombre: ${o.nombre||""}\nProfesión / cargo: ${o.cargo||""}\nInstitución: ${o.institucion||""}\nFecha y hora propuestas: ${cuando||"(por acordar)"}\n${pres?`Lugar propuesto: ${o.rlugar||"(por acordar)"}\n`:""}Correo de contacto: ${o.correo||""}\n\nSaludos cordiales.`;
+ mailA.removeAttribute("aria-disabled");
+ mailA.href=`mailto:${contacto.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+ mailD.textContent=`Se abrirá su programa de correo con un mensaje a ${contacto.join(" y ")}. Si no se abre, escriba a ${contacto.length>1?"esas direcciones":"esa dirección"} indicando ${o.modalidad==="Presencial"?"la fecha, hora y lugar":"la fecha y hora"} propuestos.`;
+};
+const mode=()=>{const m=f.elements.modalidad.value;
+ const ent=m==="Virtual"||m==="Presencial";
+ document.getElementById("agenda").hidden=!ent;
+ document.getElementById("lugarbox").hidden=m!=="Presencial";
+ if(ent){document.getElementById("agtitle").textContent=m==="Virtual"?"Entrevista virtual":"Entrevista presencial";
+  document.getElementById("agtext").textContent=m==="Virtual"?"No necesita llenar el cuestionario: las preguntas se harán durante la videollamada. Proponga una fecha y una hora, pulse el botón de correo para coordinarlas con el equipo y envíe sus datos con «Enviar ficha».":"No necesita llenar el cuestionario: el entrevistador le hará las preguntas en persona y llenará la ficha durante la reunión. Proponga una fecha, una hora y un lugar, pulse el botón de correo para coordinarlos con el equipo y envíe sus datos con «Enviar ficha».";
+  mailA.textContent=m==="Virtual"?"Coordinar fecha y hora por correo":"Coordinar fecha, hora y lugar por correo"}
+ document.getElementById("solo").hidden=m!=="Cuestionario";
+ const q=m==="Cuestionario";
+ document.getElementById("bloques").hidden=!q;document.getElementById("espcard").hidden=!q;filtrar();if(!q)document.getElementById("noesp").hidden=true;
+ document.getElementById("copy").hidden=!q;
+ updMail();count()};
+const say=(t,k)=>{msg.textContent=t;msg.className="msg "+(k||"")};
+const asText=o=>[...DATOS.map(([k,l])=>`${l}: ${o[k]||"—"}`),`Autoriza uso académico: ${o.autoriza||"—"}`,"",`Especialidad: ${(o.especialidades||[]).map(a=>AREAS[a]).join(", ")||"—"}`,"",...QS.map((q,i)=>[i,q]).filter(([i])=>(o.especialidades||[]).some(a=>TAGS[i].includes(a))).map(([i,q])=>`${i+1}. ${q}\n${o.respuestas[i]||"—"}`)].join("\n");
+try{fill(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+mode();
+f.addEventListener("input",()=>{mode();try{localStorage.setItem(KEY,JSON.stringify(read()))}catch(e){}});
+f.addEventListener("change",mode);
+
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("FICHA DE ENTREVISTA A PROFESIONALES\n\n"+asText(read()));say("Respuestas copiadas. Puede pegarlas en un correo.","ok")}catch(e){say("No se pudo copiar automáticamente en este navegador.","err")}});
+
+const fichaTexto=o=>"FICHA DE ENTREVISTA A PROFESIONALES\n\n"+asText(o);
+const porCorreo=async o=>{
+ const txt=fichaTexto(o);let copied=false;
+ try{await navigator.clipboard.writeText(txt);copied=true}catch(e){}
+ if(!contacto.length){say(copied?"Sus respuestas se copiaron. Péguelas en un correo dirigido a quien le compartió la ficha.":"Use «Copiar respuestas» y envíelas por correo a quien le compartió la ficha.","ok");return}
+ const subj=`Ficha de entrevista – ${o.nombre}`;
+ let body=txt;if(body.length>1600)body=body.slice(0,1500)+"\n\n[…] Las respuestas completas se copiaron al portapapeles: péguelas aquí debajo.";
+ const a=document.createElement("a");a.href=`mailto:${contacto.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+ say(`Se abrió su correo con la ficha para ${contacto.join(" y ")}. Pulse «Enviar» en su correo para completar el envío.${copied&&txt.length>1600?" Si el texto aparece cortado, pegue las respuestas copiadas.":""}`,"ok");
+};
+f.addEventListener("submit",async e=>{
+ e.preventDefault();const o=read();
+ if(!o.nombre||!o.cargo){say("Escriba su nombre y profesión antes de enviar.","err");f.elements[o.nombre?"cargo":"nombre"].focus();return}
+ if(!o.modalidad){say("Elija cómo prefiere participar: cuestionario, entrevista virtual o presencial.","err");return}
+ if(o.modalidad==="Cuestionario"){o.rfecha="";o.rhora=""}
+ if(o.modalidad!=="Presencial")o.rlugar="";
+ if(o.modalidad==="Cuestionario"&&!o.especialidades.length){say("Marque al menos un área de especialidad.","err");return}
+ if(o.modalidad!=="Cuestionario")o.especialidades=[];
+ if(o.modalidad!=="Cuestionario")o.respuestas=QS.map(()=>"");else o.respuestas=o.respuestas.map((v,i)=>vis(i)?v:"");
+ if(!o.autoriza){say("Indique si autoriza el uso de la información con fines académicos.","err");return}
+ const ok=o.modalidad==="Presencial"?"¡Gracias! Sus datos fueron enviados. No olvide coordinar la fecha, hora y lugar con el botón de correo.":o.modalidad==="Virtual"?"¡Gracias! Sus datos fueron enviados. No olvide coordinar la fecha y hora con el botón de correo.":"¡Gracias! Su ficha fue enviada correctamente.";
+ if(!SCRIPT_URL){await porCorreo(o);return}
+ const b=document.getElementById("send");b.disabled=true;say("Enviando…");
+ const fila={enviado:new Date().toString(),...o,especialidades:o.especialidades.map(a=>AREAS[a]).join(", "),preguntas:QS};
+ try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(fila)});say(ok,"ok");try{localStorage.removeItem(KEY)}catch(e){}}
+ catch(err){say("No se pudo enviar por internet. Le abrimos el correo como alternativa.","err");await porCorreo(o)}
+ finally{b.disabled=false}
+});
+updMail();
+}
+
+{
+const P=document.getElementById("pres"),T=document.getElementById("pres-track"),C=document.getElementById("pres-count"),pv=document.getElementById("pres-prev"),nx=document.getElementById("pres-next"),op=document.getElementById("pres-open");
+const figs=[...T.children];let cur=0,last=null;
+const go=i=>{cur=Math.max(0,Math.min(figs.length-1,i));figs[cur].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});upd()};
+const upd=()=>{C.textContent=`${cur+1} / ${figs.length}`;pv.disabled=cur===0;nx.disabled=cur===figs.length-1};
+T.addEventListener("scroll",()=>{const w=T.clientWidth||1,i=Math.round(T.scrollLeft/w);if(i!==cur){cur=i;upd()}},{passive:true});
+const open=()=>{for(const im of T.querySelectorAll("img[data-src]")){im.src=im.dataset.src;im.removeAttribute("data-src")}last=document.activeElement;P.hidden=false;document.body.style.overflow="hidden";T.scrollLeft=0;cur=0;upd();document.getElementById("pres-close").focus()};
+const close=()=>{P.hidden=true;document.body.style.overflow="";(last||op).focus()};
+op.addEventListener("click",open);document.getElementById("pres-close").addEventListener("click",close);
+pv.addEventListener("click",()=>go(cur-1));nx.addEventListener("click",()=>go(cur+1));
+P.addEventListener("click",e=>{if(e.target===P)close()});
+document.addEventListener("keydown",e=>{if(P.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
+}
+</script>
+</body>
+</html>

@@ -26,15 +26,26 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wr
 
 <style>
 .hero{background:var(--forest);color:#eef3ee;position:relative;overflow:hidden}
-.hero .wrap{position:relative;padding-top:36px;padding-bottom:110px}
-.inst{font-size:14px;opacity:.85;margin:0 0 14px}
+.hero .wrap{position:relative;padding-top:24px;padding-bottom:110px}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin:0 0 26px;padding-bottom:20px;border-bottom:1px solid rgba(238,243,238,.25)}
+.brand .ug{width:84px;height:84px;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center}
+.brand .ug img{width:100%;height:100%;object-fit:contain}
+.brand .fau{width:180px;height:auto;display:block}
+.inst{margin:0;text-align:center;line-height:1.3}
+.inst b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;letter-spacing:.02em}
+.inst span{display:block;font-size:13px;letter-spacing:.04em;opacity:.85;margin-top:4px}
+@media(max-width:600px){.brand{grid-template-columns:auto auto;justify-content:space-between}.brand .inst{grid-column:1/-1;grid-row:2}.brand .ug{width:64px;height:64px}.brand>.ug:last-child{justify-self:end}.brand .fau{width:140px}}
 .hero h1{font-size:clamp(30px,5vw,46px)}
 .proj{margin:14px 0 0;font-size:17px;max-width:62ch;opacity:.95}
 .hero svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px}
 </style>
 <header class="hero">
   <div class="wrap">
-    <p class="inst">Universidad de Guayaquil · Facultad de Arquitectura y Urbanismo</p>
+    <div class="brand">
+      <div class="ug"><img src="logo-ug.png" alt="Logo de la Universidad de Guayaquil"></div>
+      <p class="inst"><b>UNIVERSIDAD DE GUAYAQUIL</b><span>FACULTAD DE ARQUITECTURA Y URBANISMO</span></p>
+      <div class="ug"><img src="logo-fau-color.png" alt="Logo de la Facultad de Arquitectura y Urbanismo «Arq. Guillermo Cubillo Renella»"></div>
+    </div>
     <h1>FICHA DE ENTREVISTA A PROFESIONALES</h1>
     <p class="proj">Refugio multiespecie: aves y pequeños mamíferos silvestres, para la conservación y regeneración de hábitats mediante conectividad ecológica y sistemas constructivos sostenibles en La Esperanza, Bucay.</p>
   </div>
@@ -49,7 +60,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wr
 </header>
 
 <style>
-.intro{padding:26px 0 6px}
+.intro{padding-top:26px;padding-bottom:6px}
 .intro p{margin:0 0 10px;color:var(--mute);max-width:66ch}
 .intro b{color:var(--ink)}
 .oe{margin:0 0 14px;padding-left:1.3em;color:var(--mute);max-width:66ch}.oe li{margin-bottom:6px}
@@ -94,11 +105,35 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 :root[data-theme=dark] .tesis dt{color:#8fd0ae}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tesis dt{color:#8fd0ae}}
 .tesis dd{margin:2px 0 0;max-width:68ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--forest);border-radius:12px;padding:16px;margin:4px 0 12px}
+.who{display:flex;gap:14px;align-items:center}
+.who.r{flex-direction:row-reverse;text-align:end}
+.tut{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px;margin:0 0 14px}
+.ph{flex:none;width:72px;height:72px;border-radius:10px;background:var(--mist,#e6ebe7);border:1px dashed var(--line);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;color:var(--mute);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tut .ph{width:84px;height:84px}
+.duo p,.tut p{margin:0}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}.who.r{flex-direction:row;text-align:start}}
+.pk{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px!important}
+.pn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;line-height:1.25;color:var(--ink)}
+.pr{font-size:14px;color:var(--mute);margin:4px 0 8px!important}
+.pm{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--forest);overflow-wrap:anywhere;text-decoration:none}
+:root[data-theme=dark] .pm{color:#8fd0ae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pm{color:#8fd0ae}}
+.pm.pend{font-family:inherit;font-style:italic;color:var(--mute)}
 </style>
 <section class="wrap" aria-labelledby="tesis-t">
   <div class="tesis">
     <h2 id="tesis-t">Sobre la propuesta de tesis</h2>
-    <p class="aut"><b>Autoras:</b> Dayana Katherine Vera Naranjo y Gabriela Nathaly Guamán Orrala<br><b>Tutor:</b> Arq. César Andrés Aguirre Cornejo<br>Facultad de Arquitectura y Urbanismo, Universidad de Guayaquil · Ciclo II, 2026-2027</p>
+    <div class="duo">
+      <div class="who"><div class="ph" aria-hidden="true">DV</div><div><p class="pk">Estudiante de Arquitectura</p><p class="pn">Dayana Katherine Vera Naranjo</p><a class="pm" href="mailto:dayana.veran@ug.edu.ec">dayana.veran@ug.edu.ec</a></div></div>
+      <div class="who r"><div class="ph" aria-hidden="true">GG</div><div><p class="pk">Estudiante de Arquitectura</p><p class="pn">Gabriela Nathaly Guamán Orrala</p><a class="pm" href="mailto:gabriela.guaman@ug.edu.ec">gabriela.guaman@ug.edu.ec</a></div></div>
+    </div>
+    <div class="tut">
+      <div><p class="pk">Tutor de tesis</p><p class="pn">Arq. César Andrés Aguirre Cornejo</p><p class="pr">Tutor de Titulación de Arquitectura</p><a class="pm" href="mailto:cesar.aguirrec@ug.edu.ec">cesar.aguirrec@ug.edu.ec</a></div>
+      <div class="ph" aria-hidden="true">CA</div>
+    </div>
+    <p class="aut">Facultad de Arquitectura y Urbanismo, Universidad de Guayaquil · Ciclo II, 2026-2027</p>
     <p class="sub">Le recomendamos revisar la presentación antes de responder, para que sus criterios se ajusten a la propuesta.</p>
     <p style="margin:0"><button type="button" class="primary" id="pres-open">Ver presentación de la propuesta</button></p>
   </div>
